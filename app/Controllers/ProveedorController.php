@@ -18,6 +18,9 @@ use App\Models\Proveedor;
  */
 class ProveedorController extends Controller
 {
+    /**
+     * Lista los proveedores paginados con buscador por nombre, NIT o teléfono.
+     */
     public function index(): void
     {
         Auth::requirePermission('inventario.entrada');
@@ -35,6 +38,9 @@ class ProveedorController extends Controller
         ]);
     }
 
+    /**
+     * Registra un nuevo proveedor validando CSRF y nombre obligatorio.
+     */
     public function store(): void
     {
         Auth::requirePermission('inventario.entrada');
@@ -51,6 +57,9 @@ class ProveedorController extends Controller
         Helpers::redirect('/proveedores');
     }
 
+    /**
+     * Actualiza los datos de un proveedor existente.
+     */
     public function update(string $id): void
     {
         Auth::requirePermission('inventario.entrada');
@@ -67,6 +76,9 @@ class ProveedorController extends Controller
         Helpers::redirect('/proveedores');
     }
 
+    /**
+     * Elimina un proveedor del directorio.
+     */
     public function delete(string $id): void
     {
         Auth::requirePermission('inventario.entrada');

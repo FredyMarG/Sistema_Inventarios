@@ -18,6 +18,9 @@ class Cliente
 {
     private static bool $tableChecked = false;
 
+    /**
+     * Garantiza que la tabla `clientes` exista en MySQL (migración automática).
+     */
     private static function ensureTable(\PDO $pdo): void
     {
         if (self::$tableChecked) {
@@ -37,6 +40,9 @@ class Cliente
         self::$tableChecked = true;
     }
 
+    /**
+     * Lista todos los clientes ordenados alfabéticamente con filtro opcional.
+     */
     public static function all(string $q = ''): array
     {
         $pdo = Database::getConnection();
@@ -55,6 +61,9 @@ class Cliente
         return $stmt->fetchAll();
     }
 
+    /**
+     * Registra un nuevo cliente y devuelve su ID generado.
+     */
     public static function create(array $data): int
     {
         $pdo = Database::getConnection();
@@ -73,6 +82,9 @@ class Cliente
         return (int)$pdo->lastInsertId();
     }
 
+    /**
+     * Actualiza los datos de contacto de un cliente existente.
+     */
     public static function update(int $id, array $data): void
     {
         $pdo = Database::getConnection();
@@ -92,6 +104,9 @@ class Cliente
         ]);
     }
 
+    /**
+     * Elimina un cliente del directorio por su ID.
+     */
     public static function delete(int $id): void
     {
         $pdo = Database::getConnection();

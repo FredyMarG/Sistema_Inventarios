@@ -184,17 +184,26 @@ class ReportExporter
         exit;
     }
 
+    /**
+     * Escapa caracteres especiales para XML de Excel SpreadsheetML.
+     */
     private static function xmlEscape(string $value): string
     {
         return htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     }
 
+    /**
+     * Convierte texto UTF-8 a Windows-1252 (WinAnsiEncoding) para fuentes Type1 en PDF.
+     */
     private static function toWin1252(string $text): string
     {
         $converted = @iconv('UTF-8', 'Windows-1252//TRANSLIT//IGNORE', $text);
         return $converted !== false ? $converted : $text;
     }
 
+    /**
+     * Recorta el texto para que quepa dentro del ancho de columna en puntos.
+     */
     private static function fitText(string $text, float $maxWidthPt, float $fontSize): string
     {
         $text = preg_replace('/\s+/', ' ', trim($text)) ?? '';
@@ -206,6 +215,9 @@ class ReportExporter
         return mb_substr($text, 0, $maxChars - 2, 'UTF-8') . '..';
     }
 
+    /**
+     * Genera la instrucción PDF `BT ... ET` para dibujar texto en coordenadas (x, y).
+     */
     private static function pdfText(float $x, float $y, float $size, string $text, bool $bold): string
     {
         $font = $bold ? '/F2' : '/F1';

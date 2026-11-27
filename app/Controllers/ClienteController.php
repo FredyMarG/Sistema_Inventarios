@@ -18,6 +18,9 @@ use App\Models\Cliente;
  */
 class ClienteController extends Controller
 {
+    /**
+     * Lista los clientes paginados con buscador por nombre, documento o teléfono.
+     */
     public function index(): void
     {
         Auth::requirePermission('facturas.view');
@@ -35,6 +38,9 @@ class ClienteController extends Controller
         ]);
     }
 
+    /**
+     * Registra un nuevo cliente validando CSRF y nombre obligatorio.
+     */
     public function store(): void
     {
         Auth::requirePermission('facturas.create');
@@ -51,6 +57,9 @@ class ClienteController extends Controller
         Helpers::redirect('/clientes');
     }
 
+    /**
+     * Actualiza los datos de un cliente existente.
+     */
     public function update(string $id): void
     {
         Auth::requirePermission('facturas.create');
@@ -67,6 +76,9 @@ class ClienteController extends Controller
         Helpers::redirect('/clientes');
     }
 
+    /**
+     * Elimina un cliente del directorio.
+     */
     public function delete(string $id): void
     {
         Auth::requirePermission('facturas.create');
